@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Web Builder</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #0a0a0a;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.container {
+    width: 95%;
+    max-width: 500px;
+    text-align: center;
+}
+.circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 2px dashed white;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: pointer;
+}
+.circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+textarea, input {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    background: #111;
+    border: none;
+    color: white;
+}
+button {
+    margin-top: 15px;
+    padding: 12px;
+    width: 100%;
+    background: white;
+    color: black;
+    border: none;
+    cursor: pointer;
+}
+.preview {
+    margin-top: 20px;
+    border: 1px solid #333;
+    height: 200px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="circle" onclick="uploadLogo()">
+        <span id="logoText">+</span>
+        <img id="logoImg" style="display:none;">
+    </div>
+
+    <input type="file" id="fileInput" accept="image/png,image/jpeg" hidden>
+
+    <textarea id="htmlCode" placeholder="Paste your HTML here (index.html)..."></textarea>
+    <input id="siteName" placeholder="Website name">
+
+    <button onclick="publish()">Publish</button>
+
+    <iframe class="preview" id="preview"></iframe>
+
+</div>
+
+<script>
+let logoData = "";
+
+function uploadLogo(){
+    document.getElementById("fileInput").click();
+}
+
+document.getElementById("fileInput").onchange = function(e){
+    const file = e.target.files[0];
+    const reader = new FileReader();
+
+    reader.onload = function(){
+        logoData = reader.result;
+        document.getElementById("logoImg").src = logoData;
+        document.getElementById("logoImg").style.display = "block";
+        document.getElementById("logoText").style.display = "none";
+    };
+
+    reader.readAsDataURL(file);
+};
+
+function publish(){
+    let code = document.getElementById("htmlCode").value;
+    let name = document.getElementById("siteName").value || "my-site";
+
+    let finalHTML = `
+<!DOCTYPE html>
+<html>
+<head>
+<title>${name}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<div style="text-align:center;">
+    ${logoData ? `<img src="${logoData}" style="width:120px;border-radius:50%;">` : ""}
+</div>
+
+${code}
+
+</body>
+</html>
+`;
+
+    // Preview
+    document.getElementById("preview").srcdoc = finalHTML;
+
+    // Download file
+    let blob = new Blob([finalHTML], {type: "text/html"});
+    let a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name + ".html";
+    a.click();
+}
+</script>
+
+</body>
+</html>
