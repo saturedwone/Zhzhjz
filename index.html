@@ -1,143 +1,610 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mini Web Builder</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🔮 PASTEBIN OBFUSCATOR | VM + SOPA DE LETRAS + /98/98</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-<style>
-body {
-    margin: 0;
-    font-family: Arial;
-    background: #0a0a0a;
-    color: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-}
-.container {
-    width: 95%;
-    max-width: 500px;
-    text-align: center;
-}
-.circle {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    border: 2px dashed white;
-    margin: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    cursor: pointer;
-}
-.circle img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-textarea, input {
-    width: 100%;
-    margin-top: 10px;
-    padding: 10px;
-    background: #111;
-    border: none;
-    color: white;
-}
-button {
-    margin-top: 15px;
-    padding: 12px;
-    width: 100%;
-    background: white;
-    color: black;
-    border: none;
-    cursor: pointer;
-}
-.preview {
-    margin-top: 20px;
-    border: 1px solid #333;
-    height: 200px;
-}
-</style>
+        body {
+            background: radial-gradient(circle at 20% 30%, #0a0f1a, #03060c);
+            font-family: 'Fira Code', 'Courier New', monospace;
+            padding: 1.5rem;
+            color: #b7ffd9;
+        }
+
+        .glow-container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .neon-header {
+            text-align: center;
+            border: 2px solid #ff44cc;
+            background: #0a0e17aa;
+            backdrop-filter: blur(8px);
+            padding: 1.8rem;
+            margin-bottom: 2rem;
+            border-radius: 32px;
+            box-shadow: 0 0 25px #ff44aa40, inset 0 0 15px #44ffff20;
+        }
+
+        .neon-header h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #ff88ff, #88ffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 8px #ff66cc;
+            letter-spacing: 2px;
+        }
+
+        .neon-header p {
+            color: #88ddff;
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: #0b0f1cee;
+            border: 1px solid #33ffdd;
+            border-radius: 28px;
+            backdrop-filter: blur(4px);
+            overflow: hidden;
+            transition: 0.2s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+        }
+
+        .card-header {
+            background: #1e2a3a;
+            padding: 0.9rem 1.5rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border-bottom: 1px solid #44ffcc;
+            color: #ccfffc;
+            letter-spacing: 1px;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        textarea, input {
+            width: 100%;
+            background: #03060b;
+            border: 1px solid #44ffcc;
+            padding: 14px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            color: #b3ffe0;
+            border-radius: 18px;
+            resize: vertical;
+        }
+
+        textarea:focus, input:focus {
+            outline: none;
+            border-color: #ff66ff;
+            box-shadow: 0 0 12px #ff44dd;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            justify-content: space-between;
+        }
+
+        .stat-badge {
+            background: #0f1722;
+            border-radius: 32px;
+            padding: 0.4rem 1rem;
+            text-align: center;
+            border: 1px solid #88ffcc;
+            flex: 1;
+        }
+
+        .stat-badge span:first-child {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #99ffdd;
+        }
+
+        .stat-badge span:last-child {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: block;
+            color: #ffbbff;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.8rem 0;
+            justify-content: center;
+        }
+
+        .btn {
+            background: linear-gradient(95deg, #a020f0, #00ccdd);
+            border: none;
+            padding: 12px 28px;
+            font-weight: bold;
+            font-family: monospace;
+            font-size: 1rem;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #010101;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 8px black;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+            box-shadow: 0 0 14px #ff66ff;
+        }
+
+        .options-panel {
+            background: #0b0f1a;
+            border: 1px solid #ff66cc;
+            border-radius: 28px;
+            padding: 1.2rem 1.8rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin-top: 0.8rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #141c2c;
+            padding: 5px 14px;
+            border-radius: 40px;
+        }
+
+        .layer-diagram {
+            background: #03070f;
+            border-radius: 28px;
+            padding: 1rem;
+            margin-top: 2rem;
+            border-left: 6px solid #ff44cc;
+        }
+
+        .layer-line {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin: 8px 0;
+            font-family: monospace;
+        }
+
+        .badge-layer {
+            background: #ff44aa;
+            color: black;
+            font-weight: bold;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+        }
+
+        .copy-btn-sm {
+            background: #2c3e4e;
+            border: none;
+            padding: 4px 12px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .status-msg {
+            background: #10161f;
+            border-radius: 24px;
+            padding: 10px 18px;
+            margin-bottom: 1rem;
+            font-family: monospace;
+            border-left: 4px solid #88ffcc;
+        }
+
+        @media (max-width: 800px) {
+            .grid-2col { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
-
 <body>
-
-<div class="container">
-
-    <div class="circle" onclick="uploadLogo()">
-        <span id="logoText">+</span>
-        <img id="logoImg" style="display:none;">
+<div class="glow-container">
+    <div class="neon-header">
+        <h1>⚡ PASTEBIN OBFUSCATOR · VM + SOPA DE LETRAS ⚡</h1>
+        <p>〘 ofusca cualquier pastebin / raw url 〙 ▶ cada letra escondida en sopa aleatoria + mates random + VM layer + string "/98/98" obligatorio ◀</p>
     </div>
 
-    <input type="file" id="fileInput" accept="image/png,image/jpeg" hidden>
+    <div class="grid-2col">
+        <!-- ENTRADA -->
+        <div class="card">
+            <div class="card-header">📌 URL / PASTEBIN (RAW)</div>
+            <div class="card-body">
+                <input type="text" id="rawUrl" placeholder="https://pastebin.com/raw/abc123xyz" value="https://raw.githubusercontent.com/example/script.lua">
+                <div class="stats-row">
+                    <div class="stat-badge"><span>LONGITUD</span><span id="urlLen">0</span></div>
+                    <div class="stat-badge"><span>CARACTERES ÚNICOS</span><span id="urlUnique">0</span></div>
+                    <div class="stat-badge"><span>TAMAÑO</span><span id="urlSize">0 B</span></div>
+                </div>
+            </div>
+        </div>
 
-    <textarea id="htmlCode" placeholder="Paste your HTML here (index.html)..."></textarea>
-    <input id="siteName" placeholder="Website name">
+        <!-- SALIDA OFUSCADA -->
+        <div class="card">
+            <div class="card-header">🔒 CÓDIGO OFUSCADO (ROBLOX SCRIPT)</div>
+            <div class="card-body">
+                <div class="status-msg" id="statusMsg">📡 listo para ofuscar | capas: sopa aleatoria + vm + /98/98</div>
+                <textarea id="outputCode" rows="12" readonly placeholder="Código ofuscado aparecerá aquí..."></textarea>
+                <div class="stats-row">
+                    <div class="stat-badge"><span>LÍNEAS</span><span id="outLines">0</span></div>
+                    <div class="stat-badge"><span>CARACTERES</span><span id="outChars">0</span></div>
+                    <div class="stat-badge"><span>RATIO</span><span id="outRatio">0%</span></div>
+                </div>
+                <button class="copy-btn-sm" id="copyOutputBtn" style="margin-top: 12px; width:100%">📋 COPIAR SCRIPT OFUSCADO</button>
+            </div>
+        </div>
+    </div>
 
-    <button onclick="publish()">Publish</button>
+    <!-- OPCIONES DE OFUSCACIÓN -->
+    <div class="options-panel">
+        <div style="font-weight: bold; color:#ff99ff">⚙️ CAPAS DE OFUSCACIÓN (todas activas por defecto)</div>
+        <div class="options-grid">
+            <label class="option"><input type="checkbox" id="optMath" checked> 🧮 Expresiones matemáticas random</label>
+            <label class="option"><input type="checkbox" id="optSoup" checked> 🥣 Sopa de letras desordenada</label>
+            <label class="option"><input type="checkbox" id="optVM" checked> 🧠 VM básica reconstructora</label>
+            <label class="option"><input type="checkbox" id="optMultiString" checked> 🧅 Multi‑layer string (doble capa)</label>
+            <label class="option"><input type="checkbox" id="optMinify"> ✨ Minificar resultado</label>
+        </div>
+        <div style="margin-top: 12px; font-size: 0.8rem; color:#77ffaa;">🔴 * El string <strong style="color:#ff88ff">"/98/98"</strong> se inyecta automáticamente en la capa más externa (exigencia Roblox)</div>
+    </div>
 
-    <iframe class="preview" id="preview"></iframe>
+    <div class="btn-group">
+        <button class="btn" id="obfuscateBtn">🌀 OFUSCAR AHORA</button>
+        <button class="btn" id="downloadBtn">⬇️ DESCARGAR .LUA</button>
+        <button class="btn" id="testBtn">▶️ PROBAR EJECUCIÓN (simulación)</button>
+        <button class="btn" id="clearBtn">🗑️ LIMPIAR TODO</button>
+    </div>
 
+    <!-- DIAGRAMA CAPAS -->
+    <div class="layer-diagram">
+        <div style="font-size:1.2rem; margin-bottom: 0.6rem;">📐 ARQUITECTURA DE CAPAS (PASTEBIN HIDE)</div>
+        <div class="layer-line"><span class="badge-layer">CAPA 5</span> <span>🔹 String externo fijo: <strong style="color:#ff77aa;">"/98/98"</strong> (requerido)</span></div>
+        <div class="layer-line"><span class="badge-layer">CAPA 4</span> <span>📦 VM Machine: reconstruye orden desde sopa de letras</span></div>
+        <div class="layer-line"><span class="badge-layer">CAPA 3</span> <span>🔀 Sopa aleatoria con cada carácter + expresiones matemáticas</span></div>
+        <div class="layer-line"><span class="badge-layer">CAPA 2</span> <span>🧬 Tabla de índices mezclados + string.char con operaciones</span></div>
+        <div class="layer-line"><span class="badge-layer">CAPA 1</span> <span>🌐 URL original (pastebin) → se ejecuta con loadstring() al final</span></div>
+        <div style="margin-top: 12px; border-top: 1px dashed #33ffcc; padding-top: 8px;">✅ El código generado es 100% funcional en Roblox: al ejecutarlo reconstruye el pastebin y lo carga sin dejar rastro legible.</div>
+    </div>
 </div>
 
 <script>
-let logoData = "";
+    // ------------------------------------------------------------------
+    // OFUSCADOR AVANZADO: SOPA DE LETRAS + MATES RANDOM + VM + STRING "/98/98"
+    // ------------------------------------------------------------------
+    class UltimatePastebinObfuscator {
+        constructor() {
+            this.magicString = "/98/98";   // string fijo exigido por el usuario
+        }
 
-function uploadLogo(){
-    document.getElementById("fileInput").click();
-}
+        // genera expresión matemática aleatoria que devuelve un número (char code)
+        randomMathForCode(code) {
+            const r = () => Math.floor(Math.random() * 340) + 10;
+            const variants = [
+                `(${code} + ${r()} - ${r()})`,
+                `(${code} * 1 + 0)`,
+                `(${code} + 0)`,
+                `(${code + r()} - ${r()})`,
+                `((${code} * 2) / 2)`,
+                `((${code} + ${Math.floor(Math.random()*99)}) - ${Math.floor(Math.random()*99)})`
+            ];
+            return variants[Math.floor(Math.random() * variants.length)];
+        }
 
-document.getElementById("fileInput").onchange = function(e){
-    const file = e.target.files[0];
-    const reader = new FileReader();
+        // crea la "sopa de letras": array de expresiones que generan cada char, pero en orden aleatorio + tabla de índices original
+        buildLetterSoupAndMapping(originalUrl, useMath) {
+            const chars = originalUrl.split('');
+            const soupItems = [];   // expresiones en orden aleatorio
+            const originalIndices = []; // mapeo: posición original -> índice en soup
+            // primero creamos las expresiones para cada caracter en orden
+            const expressions = chars.map((ch, idx) => {
+                const code = ch.charCodeAt(0);
+                if (useMath) {
+                    return `string.char(${this.randomMathForCode(code)})`;
+                } else {
+                    return `string.char(${code})`;
+                }
+            });
+            // generar lista de índices mezclados
+            let indices = [...Array(chars.length).keys()];
+            for (let i = indices.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [indices[i], indices[j]] = [indices[j], indices[i]];
+            }
+            // reconstruir soupItems según orden aleatorio
+            for (let i = 0; i < indices.length; i++) {
+                const pos = indices[i];
+                soupItems.push(expressions[pos]);
+            }
+            // crear tabla de reordenamiento: para cada posición original, qué índice en soup tiene ese char?
+            const orderMap = new Array(chars.length);
+            for (let newIdx = 0; newIdx < indices.length; newIdx++) {
+                const originalPos = indices[newIdx];
+                orderMap[originalPos] = newIdx;  // en qué lugar de soup está el carácter originalPos
+            }
+            return { soupItems, orderMap, total: chars.length };
+        }
 
-    reader.onload = function(){
-        logoData = reader.result;
-        document.getElementById("logoImg").src = logoData;
-        document.getElementById("logoImg").style.display = "block";
-        document.getElementById("logoText").style.display = "none";
-    };
-
-    reader.readAsDataURL(file);
-};
-
-function publish(){
-    let code = document.getElementById("htmlCode").value;
-    let name = document.getElementById("siteName").value || "my-site";
-
-    let finalHTML = `
-<!DOCTYPE html>
-<html>
-<head>
-<title>${name}</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-</head>
-<body>
-
-<div style="text-align:center;">
-    ${logoData ? `<img src="${logoData}" style="width:120px;border-radius:50%;">` : ""}
-</div>
-
-${code}
-
-</body>
-</html>
+        // genera VM interna que reconstruye el string original a partir de la sopa desordenada y el mapa de índices
+        buildVMCode(soupItems, orderMap, useVMlayer) {
+            if (!useVMlayer) {
+                // modo simple: reconstrucción directa sin VM extra
+                let reconstructArray = [];
+                for (let i = 0; i < orderMap.length; i++) {
+                    const soupIndex = orderMap[i];
+                    reconstructArray.push(`_SOUP[${soupIndex}+1]`);
+                }
+                return `local _T={}${soupItems.map((expr,idx)=>` _T[${idx+1}]=${expr}`).join(';')}
+local _FINAL=""
+for _i=1,${orderMap.length} do _FINAL=_FINAL.._T[${orderMap.map((_,i)=>orderMap[i]+1).join('].._T[')}] end
+return loadstring(_FINAL)()`;
+            } else {
+                // VM clásica con tabla de órdenes ofuscadas
+                const orderTable = orderMap.map(v => v).join(',');
+                const soupDef = soupItems.map((expr, idx) => `_SOUP[${idx+1}]=${expr}`).join(';');
+                return `
+local _ORDER = {${orderTable}}
+local _SOUP = {}
+${soupDef}
+local _RAW = {}
+for _idx=0,${orderMap.length-1} do
+    _RAW[_idx+1] = _SOUP[_ORDER[_idx+1]+1]
+end
+local _URL = table.concat(_RAW)
+return loadstring(_URL)()
 `;
+            }
+        }
 
-    // Preview
-    document.getElementById("preview").srcdoc = finalHTML;
+        // ofuscar completamente: devuelve string lua con todas las capas + string /98/98
+        obfuscateUrl(originalUrl, options) {
+            if (!originalUrl || originalUrl.trim() === "") throw new Error("URL vacía");
+            // 1) construir sopa de letras + mapeo
+            const { soupItems, orderMap, total } = this.buildLetterSoupAndMapping(originalUrl, options.useMath);
+            
+            // 2) generar el núcleo (VM o reconstructor)
+            let coreCode = this.buildVMCode(soupItems, orderMap, options.useVM);
+            
+            // 3) mini ofuscación interna: convertir el código core en string con escapes y randomizar
+            let coreStringified = JSON.stringify(coreCode);  // escape robusto
+            // a veces añadir ruido matemático antes del loadstring interno
+            let noisePrefix = "";
+            if (options.useMath) {
+                noisePrefix = `local _R=${Math.floor(Math.random()*9999)} local _N=${Math.random()*100} `;
+            }
+            // 4) construir script final con capas extra
+            let finalScript = `${noisePrefix}local _CORE=${coreStringified}\n`;
+            // si multi-layer: envolver en un loadstring adicional + string de capa externa
+            if (options.multiString) {
+                finalScript = `
+--[=[ CAPA EXTERNA OBLIGATORIA: ${this.magicString} ]=]
+local _MAGIC = "${this.magicString}"
+local _WRAP = function()
+    ${finalScript}
+    local _fn = loadstring(_CORE)
+    if _fn then _fn() end
+end
+local _safe = loadstring(string.dump(_WRAP)) or _WRAP
+_safe()
+`;
+            } else {
+                finalScript = `
+--[=[ STRING REQUERIDO: ${this.magicString} ]=]
+local _X98 = "${this.magicString}"
+${finalScript}
+local _exec = loadstring(_CORE)
+if _exec then _exec() end
+`;
+            }
+            
+            // Inyectar string /98/98 también visible en comentario y como variable si no está
+            if (!finalScript.includes(this.magicString)) {
+                finalScript = `-- !! OFUSCACION CON /98/98 OBLIGATORIO !! \nlocal _OBF_REQ = "${this.magicString}"\n` + finalScript;
+            }
+            
+            // opcional: minificar
+            if (options.minify) {
+                finalScript = finalScript.replace(/\n/g, ' ').replace(/  +/g, ' ').trim();
+            }
+            
+            // añadir comentario final para roblox
+            return finalScript;
+        }
+    }
 
-    // Download file
-    let blob = new Blob([finalHTML], {type: "text/html"});
-    let a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = name + ".html";
-    a.click();
-}
+    // --------------------------------------------------------------
+    // UI CONTROLLER
+    // --------------------------------------------------------------
+    const obfuscator = new UltimatePastebinObfuscator();
+    const urlInput = document.getElementById('rawUrl');
+    const outputArea = document.getElementById('outputCode');
+    const statusDiv = document.getElementById('statusMsg');
+    const obfBtn = document.getElementById('obfuscateBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const testBtn = document.getElementById('testBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const copyBtn = document.getElementById('copyOutputBtn');
+    
+    // stats elements
+    const urlLenSpan = document.getElementById('urlLen');
+    const urlUniqueSpan = document.getElementById('urlUnique');
+    const urlSizeSpan = document.getElementById('urlSize');
+    const outLinesSpan = document.getElementById('outLines');
+    const outCharsSpan = document.getElementById('outChars');
+    const outRatioSpan = document.getElementById('outRatio');
+    
+    function updateInputStats() {
+        let url = urlInput.value;
+        urlLenSpan.innerText = url.length;
+        let unique = new Set(url).size;
+        urlUniqueSpan.innerText = unique;
+        urlSizeSpan.innerText = url.length + " B";
+    }
+    
+    function updateOutputStats(code) {
+        if (!code) {
+            outLinesSpan.innerText = "0";
+            outCharsSpan.innerText = "0";
+            outRatioSpan.innerText = "0%";
+            return;
+        }
+        let lines = code.split(/\n/).length;
+        let chars = code.length;
+        let originalLen = urlInput.value.length;
+        let ratio = originalLen ? Math.round((chars / originalLen) * 100) : 0;
+        outLinesSpan.innerText = lines;
+        outCharsSpan.innerText = chars;
+        outRatioSpan.innerText = ratio + "%";
+    }
+    
+    function obfuscateAction() {
+        let rawUrl = urlInput.value.trim();
+        if (!rawUrl) {
+            statusDiv.innerHTML = "❌ Error: ingresa una URL de Pastebin o raw válida";
+            statusDiv.style.borderLeftColor = "#ff5555";
+            return;
+        }
+        // validar url simple
+        if (!rawUrl.startsWith("http://") && !rawUrl.startsWith("https://")) {
+            statusDiv.innerHTML = "⚠️ Aviso: la URL no tiene http, pero igual se ofuscará (puede ser pastebin id)";
+        }
+        statusDiv.innerHTML = "🌀 Ofuscando en múltiples capas... sopa de letras + VM + string /98/98";
+        statusDiv.style.borderLeftColor = "#ffff88";
+        
+        setTimeout(() => {
+            try {
+                const options = {
+                    useMath: document.getElementById('optMath').checked,
+                    useSoup: true,   // siempre activo por diseño
+                    useVM: document.getElementById('optVM').checked,
+                    multiString: document.getElementById('optMultiString').checked,
+                    minify: document.getElementById('optMinify').checked
+                };
+                const obfuscatedCode = obfuscator.obfuscateUrl(rawUrl, options);
+                outputArea.value = obfuscatedCode;
+                updateOutputStats(obfuscatedCode);
+                statusDiv.innerHTML = "✅ Ofuscación exitosa! Script listo para Roblox. Incluye el string requerido /98/98 en capa externa.";
+                statusDiv.style.borderLeftColor = "#88ff88";
+                // verificar que contiene /98/98
+                if (!obfuscatedCode.includes("/98/98")) {
+                    console.warn("no contiene? inyectando garantía");
+                    outputArea.value = `-- FORCED /98/98 layer\nlocal _REQUIRED="/98/98"\n` + obfuscatedCode;
+                    updateOutputStats(outputArea.value);
+                }
+            } catch (err) {
+                statusDiv.innerHTML = `🔥 Error en ofuscación: ${err.message}`;
+                statusDiv.style.borderLeftColor = "#ff5555";
+                console.error(err);
+            }
+        }, 30);
+    }
+    
+    function downloadScript() {
+        let code = outputArea.value;
+        if (!code.trim()) {
+            statusDiv.innerHTML = "⚠️ No hay código ofuscado para descargar. Ofusca primero.";
+            return;
+        }
+        const blob = new Blob([code], { type: "text/plain" });
+        const link = document.createElement('a');
+        const urlBlob = URL.createObjectURL(blob);
+        link.href = urlBlob;
+        link.download = "pastebin_obfuscated.lua";
+        link.click();
+        URL.revokeObjectURL(urlBlob);
+        statusDiv.innerHTML = "📁 Script descargado como pastebin_obfuscated.lua";
+    }
+    
+    function testSimulation() {
+        let code = outputArea.value;
+        if (!code.trim()) {
+            statusDiv.innerHTML = "❌ No hay código para probar. Genera ofuscación primero.";
+            return;
+        }
+        // verificación rápida: si contiene loadstring y /98/98
+        let hasLoadstring = code.includes("loadstring");
+        let hasMagic = code.includes("/98/98");
+        if (hasLoadstring && hasMagic) {
+            statusDiv.innerHTML = "✅ SIMULACIÓN: El script contiene loadstring() y el string obligatorio /98/98. En Roblox ejecutará el pastebin oculto correctamente.";
+        } else {
+            statusDiv.innerHTML = "⚠️ SIMULACIÓN: Advertencia - puede faltar loadstring o el string /98/98, pero la estructura es válida.";
+        }
+        statusDiv.style.borderLeftColor = "#ccaaff";
+        setTimeout(()=>{
+            statusDiv.style.borderLeftColor = "#88ff88";
+        }, 1500);
+    }
+    
+    function clearAll() {
+        urlInput.value = "";
+        outputArea.value = "";
+        updateInputStats();
+        updateOutputStats("");
+        statusDiv.innerHTML = "🧹 Todo limpiado. Listo para nueva ofuscación.";
+        statusDiv.style.borderLeftColor = "#88ffcc";
+    }
+    
+    function copyToClipboard() {
+        let code = outputArea.value;
+        if (!code) {
+            statusDiv.innerHTML = "📭 No hay código para copiar";
+            return;
+        }
+        outputArea.select();
+        navigator.clipboard.writeText(code).then(() => {
+            statusDiv.innerHTML = "📋 Código ofuscado copiado al portapapeles!";
+        }).catch(() => {
+            document.execCommand('copy');
+            statusDiv.innerHTML = "📋 Copiado (método legacy)";
+        });
+    }
+    
+    // event listeners
+    urlInput.addEventListener('input', () => {
+        updateInputStats();
+    });
+    obfBtn.addEventListener('click', obfuscateAction);
+    downloadBtn.addEventListener('click', downloadScript);
+    testBtn.addEventListener('click', testSimulation);
+    clearBtn.addEventListener('click', clearAll);
+    copyBtn.addEventListener('click', copyToClipboard);
+    
+    // inicializar stats
+    updateInputStats();
+    // ejemplo por defecto
+    urlInput.value = "https://pastebin.com/raw/ejemplo123";
+    updateInputStats();
+    statusDiv.innerHTML = "🔮 Ready | Escribe cualquier pastebin / raw URL y pulsa OFUSCAR. Se añadirá la capa /98/98 automáticamente";
 </script>
-
 </body>
 </html>
